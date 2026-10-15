@@ -16,8 +16,9 @@
                             WidthRequest="300"
                             MaxDropDownHeight="200"
                             Grid.Row="2"
+                            DropdownOpening="PerfCombo_DropdownOpening"
+                            DropdownOpened="PerfCombo_DropdownOpened"
                             IsFilteringEnabled="True"
-                            ShowSuggestionsOnFocus="True"
-                            Focused="PerfCombo_Focused" />
+                            ShowSuggestionsOnFocus="True" />
     </Grid>
 </ContentPage>

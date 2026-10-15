@@ -34,7 +34,20 @@ public partial class DropDownOpen : ContentPage
         StatusLabel.Text = $"Ready: {count:N0} items. Tap the ComboBox to measure.";
     }
 
-    private void PerfCombo_Focused(object? sender, FocusEventArgs e)
+    private void PerfCombo_DropdownOpened(object sender, EventArgs e)
+    {
+        if (_stopwatch == null)
+            return;
+
+        _stopwatch.Stop();
+        StatusLabel.Text = $"Drop-down response: {_stopwatch.Elapsed.TotalMilliseconds:F2} ms";
+        StatusLabel.FontAttributes = FontAttributes.Bold;
+        StatusLabel.FontSize = 20;
+        StatusLabel.HorizontalOptions = LayoutOptions.Center;
+        _isMeasuring = false;
+    }
+
+    private void PerfCombo_DropdownOpening(object sender, System.ComponentModel.CancelEventArgs e)
     {
         if (PerfCombo.ItemsSource is null || _isMeasuring)
         {
@@ -43,15 +56,5 @@ public partial class DropDownOpen : ContentPage
 
         _isMeasuring = true;
         _stopwatch = Stopwatch.StartNew();
-
-        Dispatcher.Dispatch(() =>
-        {
-            _stopwatch.Stop();
-            StatusLabel.Text =$"Drop-down response: {_stopwatch.Elapsed.TotalMilliseconds:F2} ms";
-            StatusLabel.FontAttributes = FontAttributes.Bold;
-            StatusLabel.FontSize = 20;
-            StatusLabel.HorizontalOptions = LayoutOptions.Center;
-            _isMeasuring = false;
-        });
     }
 }

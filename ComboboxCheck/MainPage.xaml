@@ -7,12 +7,9 @@
     
 
     <VerticalStackLayout Spacing="10">
+        
         <Button Clicked="Button_Clicked" Text="Initial Load" WidthRequest="200"/>
         <Button Clicked="Button_Clicked_1" Text="DropDown" WidthRequest="200"/>
-        <Button Clicked="Button_Clicked_2" Text="Search" WidthRequest="200"/>
-        <Button Clicked="Button_Clicked_3" Text="Filter" WidthRequest="200"/>
-        <Button Clicked="Button_Clicked_4" Text="Selection" WidthRequest="200"/>
-        <Button Clicked="Button_Clicked_5" Text="scrolling" WidthRequest="200"/>
         
     </VerticalStackLayout>
 
