@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:SfInput="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             x:Class="ComboboxCheck.Samples.InitialLoad"
+             Title="InitialLoad">
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <HorizontalStackLayout Spacing="8">
+            
+            <Button Text="Load 10K" Clicked="Load10K_Clicked"/>
+            <Button Text="Load 50K" Clicked="Load100K_Clicked"/>
+        </HorizontalStackLayout>
+
+        <Label x:Name="StatusLabel" Text="No data loaded." />
+
+        <SfInput:SfComboBox x:Name="PerfCombo"
+                            MaxDropDownHeight="300"
+                            WidthRequest="300" />
+    </VerticalStackLayout>
+</ContentPage>

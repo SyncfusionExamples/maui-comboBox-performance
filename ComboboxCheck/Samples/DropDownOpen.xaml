@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:SfInput="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             x:Class="ComboboxCheck.Samples.DropDownOpen"
+             Title="Drop-Down Open">
+    <Grid Padding="16"
+          RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="12">
+        <Label x:Name="StatusLabel"
+               Text="Preparing 100,000 items..."
+               Grid.Row="0"/>
+        <Label Text="Tap the ComboBox. Timing runs from its focus event through the next UI dispatch."
+               Grid.Row="1" />
+        <SfInput:SfComboBox x:Name="PerfCombo"
+                            WidthRequest="300"
+                            MaxDropDownHeight="200"
+                            Grid.Row="2"
+                            DropdownOpening="PerfCombo_DropdownOpening"
+                            DropdownOpened="PerfCombo_DropdownOpened"
+                            IsFilteringEnabled="True"
+                            ShowSuggestionsOnFocus="True" />
+    </Grid>
+</ContentPage>
